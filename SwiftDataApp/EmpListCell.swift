@@ -10,6 +10,7 @@ import SwiftUI
 struct EmpListCell : View {
     let name: String
     let dept:String
+    let completion: ()->Void
     var body: some View {
         VStack(spacing: 5){
             
@@ -23,6 +24,11 @@ struct EmpListCell : View {
                         .font(.subheadline)
                 }
                 Spacer()
+                Image(systemName: "trash")
+                    .imageScale(.large)
+                    .onTapGesture {
+                        completion()
+                    }
             }
             
         }
@@ -35,5 +41,7 @@ struct EmpListCell : View {
 
 
 #Preview {
-    EmpListCell(name: "Prakash", dept: "Computer")
+    EmpListCell(name: "Prakash", dept: "Computer", completion: {
+        
+    })
 }

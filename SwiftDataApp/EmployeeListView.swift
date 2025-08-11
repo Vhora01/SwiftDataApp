@@ -23,68 +23,66 @@ struct EmployeeListView: View {
     
     var body: some View {
         VStack {
-                ScrollView {
-                    ForEach(empArr,id: \.self){ emp in
-                        EmpListCell(name: emp.name, dept: emp.department)
+            ScrollView {
+                ForEach(empArr,id: \.self){ emp in
+                    EmpListCell(name: emp.name, dept: emp.department){
+                        context.delete(emp)
+                        try! context.save()
                     }
                 }
-                .frame(maxWidth: .infinity,maxHeight: .infinity)
-                .scrollIndicators(.hidden)
             }
-            .padding()
-            .navigationTitle(!empArr.isEmpty ? "Employee" : "")
-            .toolbar(content: {
-                if empArr.isEmpty{
-                    ToolbarItem {
-                        Button {
-                            isShowAlert.toggle()
-                        } label: {
-                            Image(systemName: "plus")
-                                .imageScale(.large)
-                        }
+            .frame(maxWidth: .infinity,maxHeight: .infinity)
+            .scrollIndicators(.hidden)
+        }
+        .padding()
+        .navigationTitle(!empArr.isEmpty ? "Employee" : "")
+        .toolbar(content: {
+            if empArr.isEmpty{
+                ToolbarItem {
+                    Button {
+                        isShowAlert.toggle()
+                    } label: {
+                        Image(systemName: "plus")
+                            .imageScale(.large)
                     }
                 }
-            })
-            .overlay {
-                if empArr.isEmpty{
-                    ContentUnavailableView("Employee", systemImage: "heart.circle", description: Text("No Employee yet. Add one to get started."))
-                }
             }
-            .alert("Add Employee", isPresented: $isShowAlert) {
-                TextField("Enter Employee",text: $empName)
-                TextField("Enter Department",text: $deptName)
-                Button {
-                    guard isEmpRequirementFulfill else {return}
-                    context.insert(Employee(name: empName, department: deptName))
-                    try! context.save()
-                    empName = ""
-                    deptName = ""
-                } label: {
-                    Text("Save")
-                }
-                Button {
-                } label: {
-                    Text("Cancel")
-                }
+        })
+        .overlay {
+            if empArr.isEmpty{
+                ContentUnavailableView("Employee", systemImage: "heart.circle", description: Text("No Employee yet. Add one to get started."))
             }
         }
-}
-
-
-
-#Preview("With Employee") {
-    var container = try! ModelContainer(for: Employee.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
-    container.mainContext.insert(Employee(name: "Prakash", department: "Computer"))
-    
-    return NavigationStack{
-         EmployeeListView()
-            .modelContainer(container)
+        .alert("Add Employee", isPresented: $isShowAlert) {
+            TextField("Enter Employee",text: $empName)
+            TextField("Enter Department",text: $deptName)
+            Button {
+                guard isEmpRequirementFulfill else {return}
+                context.insert(Employee(name: empName, department: deptName))
+                try! context.save()
+                empName = ""
+                deptName = ""
+            } label: {
+                Text("Save")
+            }
+            Button {
+            } label: {
+                Text("Cancel")
+            }
+        }
     }
-    
-    
 }
 
-#Preview {
+
+
+#Preview("With Employee Data") {
+    NavigationStack {
+        EmployeeListView()
+    }
+    .modelContainer(PreviewDataContainer.empPreviewContainer)
+}
+
+#Preview ("Without Employee Data"){
     NavigationStack {
         EmployeeListView()
     }

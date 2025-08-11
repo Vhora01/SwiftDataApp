@@ -14,7 +14,7 @@ struct SwiftDataAppApp: App {
             NavigationStack(root: {
                 EmployeeListView()
             })
-                .modelContainer(for:Employee.self,isAutosaveEnabled: true)
+            .modelContainer(for:Employee.self,isAutosaveEnabled: true)
         }
     }
 }
