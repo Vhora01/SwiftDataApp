@@ -28,6 +28,7 @@ struct EmployeeListView: View {
                         EmpListCell(name: emp.name, dept: emp.department)
                     }
                 }
+                .frame(maxWidth: .infinity,maxHeight: .infinity)
                 .scrollIndicators(.hidden)
             }
             .padding()
