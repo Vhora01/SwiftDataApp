@@ -10,7 +10,8 @@ import SwiftData
 
 struct EmployeeListView: View {
     @Environment(\.modelContext) private var context
-    @Query private var empArr: [Employee]
+//    @Query()
+    @Query(sort: \Employee.name, order: .forward) private var empArr: [Employee]
     @State private var empName:String = ""
     @State private var deptName:String = ""
     
@@ -25,9 +26,13 @@ struct EmployeeListView: View {
         VStack {
             ScrollView {
                 ForEach(empArr,id: \.self){ emp in
-                    EmpListCell(name: emp.name, dept: emp.department){
-                        context.delete(emp)
-                        try! context.save()
+                    NavigationLink {
+                        EditView(employee: emp)
+                    } label: {
+                        EmpListCell(name: emp.name, dept: emp.department){
+                            context.delete(emp)
+                            try! context.save()
+                        }
                     }
                 }
             }
@@ -37,7 +42,7 @@ struct EmployeeListView: View {
         .padding()
         .navigationTitle(!empArr.isEmpty ? "Employee" : "")
         .toolbar(content: {
-            if empArr.isEmpty{
+//            if empArr.isEmpty{
                 ToolbarItem {
                     Button {
                         isShowAlert.toggle()
@@ -46,7 +51,7 @@ struct EmployeeListView: View {
                             .imageScale(.large)
                     }
                 }
-            }
+//            }
         })
         .overlay {
             if empArr.isEmpty{
@@ -54,21 +59,24 @@ struct EmployeeListView: View {
             }
         }
         .alert("Add Employee", isPresented: $isShowAlert) {
-            TextField("Enter Employee",text: $empName)
-            TextField("Enter Department",text: $deptName)
-            Button {
-                guard isEmpRequirementFulfill else {return}
-                context.insert(Employee(name: empName, department: deptName))
-                try! context.save()
-                empName = ""
-                deptName = ""
-            } label: {
-                Text("Save")
-            }
-            Button {
-            } label: {
-                Text("Cancel")
-            }
+//            VStack {
+                TextField("Enter Employee",text: $empName)
+                TextField("Enter Department",text: $deptName)
+                Button {
+                    guard isEmpRequirementFulfill else {return}
+                    context.insert(Employee(name: empName, department: deptName))
+                    try! context.save()
+                    empName = ""
+                    deptName = ""
+                } label: {
+                    Text("Save")
+                }
+                Button {
+                } label: {
+                    Text("Cancel")
+                }
+//            }
+            
         }
     }
 }

@@ -8,7 +8,7 @@
 import SwiftData
 
 @Model
-class Employee{
+class Employee:Hashable{
     var name:String
     var department:String
     
