@@ -10,7 +10,7 @@ import SwiftUI
 struct EmpListCell : View {
     let name: String
     let dept:String
-    let completion: ()->Void
+    var onDeleteCompletion: (()->Void)? = nil
     var body: some View {
         VStack(spacing: 5){
             
@@ -27,7 +27,7 @@ struct EmpListCell : View {
                 Image(systemName: "trash")
                     .imageScale(.large)
                     .onTapGesture {
-                        completion()
+                        onDeleteCompletion!()
                     }
             }
             
@@ -36,12 +36,16 @@ struct EmpListCell : View {
         .background(.white)
         .clipShape(RoundedRectangle(cornerRadius: 10))
         .shadow(color: .black.opacity(0.5),radius:5,x: 10,y:10)
+        .foregroundStyle(Color.primary)
     }
 }
 
 
 #Preview {
-    EmpListCell(name: "Prakash", dept: "Computer", completion: {
+//    EmpListCell(name: "Prakash", dept: "Computer", completion: {
+//        
+//    })
+    EmpListCell(name: "Prakash", dept: "Computer") {
         
-    })
+    }
 }

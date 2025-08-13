@@ -12,7 +12,8 @@ struct SwiftDataAppApp: App {
     var body: some Scene {
         WindowGroup {
             NavigationStack(root: {
-                EmployeeListView()
+//                EmployeeListView()
+                HomeView()
             })
             .modelContainer(for:Employee.self,isAutosaveEnabled: true)
         }

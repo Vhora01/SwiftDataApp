@@ -57,3 +57,26 @@ struct EditView: View {
 //    data.mainContext.
 //    EditView()
 //}
+
+
+struct EditDetailScreen : View {
+    @Environment(\.modelContext) private var context
+//    @State private var employee : Employee?
+    @Query(sort: \Employee.name, order: .forward) private var empArr: [Employee]
+    var body: some View {
+        VStack{
+            //if let emp = employee{
+            EditView(employee: empArr[0])
+            //}
+        }
+//        .onAppear(){
+//            employee = empArr[0]
+//        }
+    }
+}
+
+
+#Preview {
+    EditDetailScreen()
+        .modelContainer(PreviewDataContainer.empPreviewContainer)
+}

@@ -10,7 +10,6 @@ import SwiftData
 
 struct EmployeeListView: View {
     @Environment(\.modelContext) private var context
-//    @Query()
     @Query(sort: \Employee.name, order: .forward) private var empArr: [Employee]
     @State private var empName:String = ""
     @State private var deptName:String = ""
@@ -42,7 +41,6 @@ struct EmployeeListView: View {
         .padding()
         .navigationTitle(!empArr.isEmpty ? "Employee" : "")
         .toolbar(content: {
-//            if empArr.isEmpty{
                 ToolbarItem {
                     Button {
                         isShowAlert.toggle()
@@ -51,7 +49,6 @@ struct EmployeeListView: View {
                             .imageScale(.large)
                     }
                 }
-//            }
         })
         .overlay {
             if empArr.isEmpty{
@@ -59,7 +56,6 @@ struct EmployeeListView: View {
             }
         }
         .alert("Add Employee", isPresented: $isShowAlert) {
-//            VStack {
                 TextField("Enter Employee",text: $empName)
                 TextField("Enter Department",text: $deptName)
                 Button {
@@ -75,7 +71,6 @@ struct EmployeeListView: View {
                 } label: {
                     Text("Cancel")
                 }
-//            }
             
         }
     }
